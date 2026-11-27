@@ -41,3 +41,94 @@ body {
   background: var(--foreground);
   color: var(--background);
 }
+
+/* ---------- Page transitions (React <ViewTransition>, see components/PageTransition.tsx) ---------- */
+
+/* Clicks during a transition go to the live page instead of the overlay */
+::view-transition {
+  pointer-events: none;
+}
+
+/* A project's icon and name glide from the home grid to their row on /projects */
+::view-transition-group(.morph) {
+  animation-duration: 450ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+@keyframes via-blur {
+  30% {
+    filter: blur(2px);
+  }
+}
+
+/* Everything else slides: home sits on the left, other pages on the right (see PageTransition) */
+::view-transition-old(.exit-to-left) {
+  --slide-offset: -60px;
+  animation:
+    150ms ease-in both fade reverse,
+    400ms ease-in-out both slide reverse;
+}
+::view-transition-old(.exit-to-right) {
+  --slide-offset: 60px;
+  animation:
+    150ms ease-in both fade reverse,
+    400ms ease-in-out both slide reverse;
+}
+::view-transition-new(.enter-from-left) {
+  --slide-offset: -60px;
+  animation:
+    210ms ease-out 150ms both fade,
+    400ms ease-in-out both slide;
+}
+::view-transition-new(.enter-from-right) {
+  --slide-offset: 60px;
+  animation:
+    210ms ease-out 150ms both fade,
+    400ms ease-in-out both slide;
+}
+@keyframes fade {
+  from {
+    filter: blur(3px);
+    opacity: 0;
+  }
+  to {
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+@keyframes slide {
+  from {
+    translate: var(--slide-offset);
+  }
+  to {
+    translate: 0;
+  }
+}
+
+/* The nav and the dither waves are the same on every page, so they stay put while content slides */
+::view-transition-group(site-nav),
+::view-transition-group(site-dither) {
+  animation: none;
+}
+::view-transition-group(site-nav) {
+  z-index: 100;
+}
+::view-transition-old(site-nav),
+::view-transition-old(site-dither) {
+  display: none;
+}
+::view-transition-new(site-nav),
+::view-transition-new(site-dither) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

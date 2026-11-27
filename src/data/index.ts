@@ -29,3 +29,7 @@ export type Site = {
 /** Shown in the order they appear in projects.json. */
 export const projects: Project[] = projectsData;
 export const site: Site = siteData;
+
+/** URL fragment for a project on /projects, e.g. "Dock Reflections" → "dock-reflections". */
+export const projectSlug = (name: string) =>
+  name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

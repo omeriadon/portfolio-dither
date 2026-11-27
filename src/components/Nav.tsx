@@ -11,7 +11,10 @@ const links = [
 export function Nav() {
   const pathname = usePathname();
   return (
-    <nav className="flex w-fit gap-1 bg-background p-1 text-sm">
+    <nav
+      className="flex w-fit gap-1 bg-background p-1 text-sm"
+      style={{ viewTransitionName: "site-nav" }}
+    >
       {links.map(({ href, label }) => {
         const active = pathname === href;
         return (

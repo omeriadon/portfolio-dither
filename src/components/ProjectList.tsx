@@ -1,5 +1,6 @@
-import type { Project } from "@/data";
+import { type Project, projectSlug } from "@/data";
 import { AppIcon } from "./AppIcon";
+import { Shared } from "./PageTransition";
 
 export function ProjectList({ projects }: { projects: Project[] }) {
 	return (
@@ -7,18 +8,23 @@ export function ProjectList({ projects }: { projects: Project[] }) {
 			{projects.map((project) => (
 				<li
 					key={project.name}
-					className="grid grid-cols-[auto_1fr] gap-x-10 gap-y-3 border-b border-subtle py-8"
+					id={projectSlug(project.name)}
+					className="grid grid-cols-[auto_1fr] gap-x-10 gap-y-3 border-b border-subtle py-8 scroll-mt-8"
 				>
-					<AppIcon
-						name={project.name}
-						icon={project.icon}
-						iconDark={project.iconDark}
-					/>
+					<Shared name={`icon-${projectSlug(project.name)}`}>
+						<AppIcon
+							name={project.name}
+							icon={project.icon}
+							iconDark={project.iconDark}
+						/>
+					</Shared>
 					<div className="flex min-w-0 flex-col gap-2">
 						<div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-							<h2 className="font-pixel text-[30px] leading-10">
-								{project.name}
-							</h2>
+							<Shared name={`title-${projectSlug(project.name)}`}>
+								<h2 className="font-pixel text-[30px] leading-10">
+									{project.name}
+								</h2>
+							</Shared>
 							{project.status && (
 								<span className="border border-subtle px-1.5 text-xs leading-5 text-muted">
 									{project.status}

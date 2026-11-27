@@ -1,11 +1,17 @@
 import Link from "next/link";
 import { AppIcon } from "@/components/AppIcon";
 import { Hero } from "@/components/Hero";
-import { projects, site } from "@/data";
+import { Shared, PageTransition } from "@/components/PageTransition";
+import { RichText } from "@/components/RichText";
+import { projects, projectSlug, site } from "@/data";
+
+/** Apps shown on the home page; the full list lives on /projects. */
+const FEATURED = ["Bayer", "Stipple", "Ergo"];
+const featured = FEATURED.flatMap((name) => projects.filter((p) => p.name === name));
 
 export default function Home() {
   return (
-    <>
+    <PageTransition side="left">
       <Hero>
         <h1 className="font-pixel text-[40px] leading-15 sm:text-[60px] sm:leading-22.5">
           {site.name}
@@ -16,7 +22,7 @@ export default function Home() {
         <section className="flex flex-col gap-6">
           {site.about.map((paragraph, i) => (
             <p key={i} className="max-w-prose leading-relaxed">
-              {paragraph}
+              <RichText text={paragraph} />
             </p>
           ))}
         </section>
@@ -32,14 +38,21 @@ export default function Home() {
             </Link>
           </div>
           <ul className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
-            {projects.map((project) => (
+            {featured.map((project) => (
               <li key={project.name}>
-                <Link href="/projects" className="group flex flex-col items-start gap-3">
-                  <AppIcon name={project.name} icon={project.icon} iconDark={project.iconDark} />
+                <Link
+                  href={`/projects#${projectSlug(project.name)}`}
+                  className="group flex flex-col items-start gap-3"
+                >
+                  <Shared name={`icon-${projectSlug(project.name)}`}>
+                    <AppIcon name={project.name} icon={project.icon} iconDark={project.iconDark} />
+                  </Shared>
                   <div className="flex flex-col gap-1">
-                    <span className="font-pixel text-[20px] leading-[30px] sm:text-[30px] sm:leading-10 group-hover:underline group-hover:decoration-subtle group-hover:underline-offset-4">
-                      {project.name}
-                    </span>
+                    <Shared name={`title-${projectSlug(project.name)}`}>
+                      <span className="w-fit font-pixel text-[20px] leading-[30px] sm:text-[30px] sm:leading-10 group-hover:underline group-hover:decoration-subtle group-hover:underline-offset-4">
+                        {project.name}
+                      </span>
+                    </Shared>
                     {project.status && (
                       <span className="text-xs text-muted">{project.status}</span>
                     )}
@@ -50,6 +63,6 @@ export default function Home() {
           </ul>
         </section>
       </div>
-    </>
+    </PageTransition>
   );
 }
