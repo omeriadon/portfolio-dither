@@ -18,6 +18,24 @@
     ]
   },
   {
+    "name": "Pinscreen",
+    "description": "A pin-art board for iPhone and iPad: paint, and the paint becomes a grid of coloured cubes that spring up out of the board. Stamps, gradients, symmetry, photo import and Apple Pencil, all rendered in Metal.",
+    "status": "in progress",
+    "platforms": [
+      "iOS",
+      "iPadOS",
+      "macOS"
+    ],
+    "icon": "/icons/pinscreen.avif",
+    "iconDark": "/icons/pinscreen-dark.avif",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/omeriadon/Pinscreen"
+      }
+    ]
+  },
+  {
     "name": "Bay",
     "description": "Control your Mac from your iPhone and Apple Watch: move, click, drag, scroll and type, using a trackpad or by pointing the device in the air.",
     "status": "in progress",
